@@ -1,5 +1,7 @@
+
 const TOKEN_KEY = 'spendwise_token'
 
+const API_BASE_URL = 'https://spendwise-backend-53u2.onrender.com'
 export async function apiRequest(url, options = {}) {
   const token = sessionStorage.getItem(TOKEN_KEY)
 
@@ -15,7 +17,11 @@ export async function apiRequest(url, options = {}) {
     headers.Authorization = `Bearer ${token}`
   }
 
-  const response = await fetch(url, {
+  const requestUrl = url.startsWith('http')
+    ? url
+    : `${API_BASE_URL}${url.startsWith('/') ? '' : '/'}${url}`
+
+  const response = await fetch(requestUrl, {
     ...options,
     headers
   })
