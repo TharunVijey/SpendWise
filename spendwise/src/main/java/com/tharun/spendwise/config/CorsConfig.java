@@ -19,7 +19,8 @@ public class CorsConfig {
 
         // Allow the local React frontend.
         configuration.setAllowedOrigins(
-                List.of("http://localhost:5173")
+                List.of("http://localhost:5173", "https://spendwise-frontend-5f6d.onrender.com")
+                
         );
 
         // Allow required HTTP methods.
